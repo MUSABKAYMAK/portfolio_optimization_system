@@ -1,0 +1,104 @@
+# Portfolio Optimization Configuration
+
+# Data Settings
+data:
+  default_tickers:
+    - AAPL
+    - GOOGL
+    - MSFT
+    - AMZN
+    - TSLA
+    - JPM
+    - BAC
+    - WMT
+    - JNJ
+    - V
+  start_date: "2018-01-01"
+  end_date: "2024-01-01"
+  train_test_split: 0.8
+
+# Feature Engineering
+features:
+  technical_indicators:
+    - SMA_20
+    - SMA_50
+    - SMA_200
+    - EMA_12
+    - EMA_26
+    - RSI
+    - MACD
+    - Bollinger_Bands
+    - ATR
+    - OBV
+  lookback_periods:
+    - 5
+    - 10
+    - 20
+    - 60
+
+# Model Settings
+models:
+  lstm:
+    epochs: 50
+    batch_size: 32
+    learning_rate: 0.001
+    units: [64, 32]
+    dropout: 0.2
+    sequence_length: 60
+  
+  random_forest:
+    n_estimators: 100
+    max_depth: 10
+    min_samples_split: 5
+    random_state: 42
+  
+  xgboost:
+    n_estimators: 100
+    max_depth: 6
+    learning_rate: 0.1
+    random_state: 42
+  
+  lightgbm:
+    n_estimators: 100
+    max_depth: 6
+    learning_rate: 0.1
+    random_state: 42
+
+# Optimization Settings
+optimization:
+  methods:
+    - mean_variance
+    - black_litterman
+    - risk_parity
+  
+  mean_variance:
+    risk_free_rate: 0.02
+    target_return: null
+    target_volatility: null
+  
+  black_litterman:
+    risk_aversion: 2.5
+    tau: 0.05
+  
+  risk_parity:
+    risk_free_rate: 0.02
+
+# Backtesting Settings
+backtesting:
+  initial_capital: 100000
+  rebalance_frequency: "monthly"  # daily, weekly, monthly, quarterly
+  transaction_cost: 0.001  # 0.1%
+  slippage: 0.0005  # 0.05%
+
+# Visualization Settings
+visualization:
+  save_plots: true
+  output_dir: "outputs/plots"
+  plot_types:
+    - returns
+    - cumulative_returns
+    - drawdown
+    - weights
+    - correlation_matrix
+    - efficient_frontier
+

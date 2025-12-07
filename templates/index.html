@@ -1,0 +1,392 @@
+{% extends "base.html" %}
+
+{% block title %}Builder - Harmoni{% endblock %}
+
+{% block content %}
+<div class="container main-content">
+    <!-- Configuration Panel (Sidebar) -->
+    <div class="config-panel card">
+        <div class="panel-header">
+            <h2><i class="fas fa-sliders-h"></i> Configuration</h2>
+        </div>
+
+        <!-- Date Range -->
+        <div class="form-row">
+            <div class="form-group">
+                <label><i class="fas fa-calendar-alt"></i> Start Date</label>
+                <input type="date" id="startDate" class="form-control">
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-calendar-check"></i> End Date</label>
+                <input type="date" id="endDate" class="form-control">
+            </div>
+        </div>
+
+        <!-- Optimization Method -->
+        <div class="form-group">
+            <label><i class="fas fa-brain"></i> Strategy</label>
+            <select id="optimMethod" class="form-control">
+                <option value="mean_variance">Mean-Variance (Markowitz)</option>
+                <option value="risk_parity">Risk Parity</option>
+                <option value="black_litterman">Black-Litterman</option>
+            </select>
+            <small class="help-text" id="methodHelp">Maximizes return for a given level of risk.</small>
+        </div>
+
+        <!-- Strategy Specific Settings -->
+        <div id="strategySettings">
+            <!-- Black-Litterman Settings -->
+            <div class="strategy-options" id="blOptions" style="display:none;">
+                <div class="form-group">
+                    <label>Risk Aversion (δ)</label>
+                    <input type="number" id="riskAversion" class="form-control" value="2.5" step="0.1" min="0.1">
+                </div>
+                <!-- Simple View Builder -->
+                <div class="form-group">
+                    <label>Add Market View</label>
+                    <div class="view-builder" style="display: flex; gap: 5px; flex-wrap: wrap;">
+                        <input type="text" id="viewTicker" class="form-control" placeholder="Ticker"
+                            style="flex:1; min-width: 60px;">
+                        <input type="number" id="viewReturn" class="form-control" placeholder="Ret %"
+                            style="flex:1; min-width: 60px;">
+                        <input type="number" id="viewConf" class="form-control" placeholder="Conf 0-1" value="0.5"
+                            step="0.1" max="1" min="0.1" style="flex:1; min-width: 60px;">
+                        <button type="button" id="addViewBtn" class="btn btn-sm btn-outline">+</button>
+                    </div>
+                    <ul id="viewsList" class="views-list"
+                        style="list-style: none; padding: 0; margin-top: 10px; font-size: 0.9em;"></ul>
+                </div>
+            </div>
+
+            <!-- Risk Parity Settings -->
+            <div class="strategy-options" id="rpOptions" style="display:none;">
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="useHRP">
+                        <span>Use Hierarchical Risk Parity (HRP)</span>
+                    </label>
+                    <small class="help-text">Uses Machine Learning (Clustering) to group assets.</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Advanced Options -->
+        <div class="collapsible">
+            <button type="button" class="collapsible-btn">
+                <span>Advanced Options</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="collapsible-content">
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="useML">
+                        <span>Use Machine Learning Forecasts</span>
+                    </label>
+                </div>
+
+                <div class="form-group" id="mvObjectiveGroup">
+                    <label>Objective</label>
+                    <select id="mvObjective" class="form-control">
+                        <option value="min_vol">Minimize Volatility</option>
+                        <option value="max_sharpe">Maximize Sharpe Ratio</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Rebalancing</label>
+                    <select id="rebalanceFreq" class="form-control">
+                        <option value="monthly">Monthly</option>
+                        <option value="weekly">Weekly</option>
+                        <select id="rebalanceFreq" class="form-control">
+                            <option value="monthly">Monthly</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="quarterly">Quarterly</option>
+                        </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Max Position Size: <span id="maxWeightVal">100%</span></label>
+                    <input type="range" id="maxWeight" class="form-control" min="0.05" max="1.0" step="0.05"
+                        value="1.0">
+                    <small class="help-text">Limit the max allocation per asset (default 1.0)</small>
+                </div>
+
+                <div class="form-group">
+                    <label>Initial Capital ($)</label>
+                    <input type="number" id="initialCapital" class="form-control" value="100000" min="1000"
+                        step="10000">
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="button-group">
+            <button id="optimizeBtn" class="btn btn-primary">
+                <i class="fas fa-rocket"></i> Run Optimization
+            </button>
+            <button id="backtestBtn" class="btn btn-secondary" disabled>
+                <i class="fas fa-history"></i> Run Backtest
+            </button>
+            <button id="exportBtn" class="btn btn-outline" disabled>
+                <i class="fas fa-download"></i> Export
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="results-area">
+        <!-- Stock Selection Section (Main Content) -->
+        <div class="card stock-selection-card">
+            <div class="panel-header">
+                <h2><i class="fas fa-chart-bar"></i> Select Assets</h2>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="stockMethod" value="preset">
+                        <span>Presets</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="stockMethod" value="multi" checked>
+                        <span>Search</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="stockMethod" value="custom">
+                        <span>Custom</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Preset Portfolios Grid -->
+            <div id="presetContainer" class="preset-container" style="display:none; margin: 20px 0;">
+                <div class="preset-header">
+                    <h3>Choose a Preset Portfolio</h3>
+                    <p>Select from our curated portfolio templates</p>
+                </div>
+                <div class="preset-grid" id="presetGrid">
+                    <div class="loading-text">Loading presets...</div>
+                </div>
+            </div>
+
+            <div id="multiSelectContainer" class="multi-select-container">
+                <!-- Category Selection View -->
+                <div id="categoryView" class="category-view">
+                    <div class="category-header">
+                        <h3>Select Categories</h3>
+                        <p>Choose sectors to explore companies</p>
+                    </div>
+                    <div class="category-grid" id="categoryGrid">
+                        <div class="loading-text">Loading categories...</div>
+                    </div>
+                </div>
+
+                <!-- Company Selection View (hidden initially) -->
+                <div id="companyView" class="company-view" style="display: none;">
+                    <div class="company-header">
+                        <button id="backToCategories" class="back-btn">
+                            <i class="fas fa-arrow-left"></i> Back to Categories
+                        </button>
+                        <div class="company-header-info">
+                            <h3 id="currentCategoryName">Technology</h3>
+                            <p id="currentCategoryCount">0 companies</p>
+                        </div>
+                    </div>
+                    <div class="company-search">
+                        <input type="text" id="stockSearch" class="form-control" placeholder="Search companies...">
+                        <i class="fas fa-search search-icon"></i>
+                    </div>
+                    <div class="company-list" id="stockList">
+                        <div class="loading-text">Loading companies...</div>
+                    </div>
+                </div>
+
+                <!-- Selected Stocks Summary -->
+                <div class="selected-stocks" id="selectedStocks">
+                    <div class="selected-header">
+                        <span class="selected-label">Selected: <strong id="selectedCount">0</strong> companies</span>
+                        <button id="clearAll" class="clear-btn" style="display: none;">Clear All</button>
+                    </div>
+                    <div class="selected-tags" id="selectedTags"></div>
+                </div>
+            </div>
+
+            <input type="text" id="customTickers" class="form-control" placeholder="e.g., AAPL,GOOGL,MSFT"
+                style="display:none; margin-top: 15px;">
+            <small class="help-text" id="helpText" style="display: block; margin-top: 10px;">Browse categories and
+                select companies to build your portfolio</small>
+        </div>
+        <!-- Loading Indicator -->
+        <div id="loadingIndicator" class="loading-overlay-modern" style="display:none;">
+            <div class="loading-content">
+                <div class="spinner-modern">
+                    <div class="spinner-dot"></div>
+                    <div class="spinner-dot"></div>
+                    <div class="spinner-dot"></div>
+                </div>
+                <h3 class="loading-title">Optimizing Your Portfolio</h3>
+                <p class="loading-message">Crunching the numbers with advanced algorithms...</p>
+            </div>
+        </div>
+
+        <!-- Welcome Message -->
+        <div id="welcomeMessage" class="card welcome-card">
+            <div class="welcome-content">
+                <h2>Build Your Perfect Portfolio</h2>
+                <p>Select your assets on the left and let our algorithms find the optimal allocation.</p>
+
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                        <h3>Optimize</h3>
+                        <p>Find the best balance of risk and return.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h3>Protect</h3>
+                        <p>Minimize downside with advanced risk models.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-history"></i></div>
+                        <h3>Test</h3>
+                        <p>Simulate performance with historical data.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Optimization Results -->
+        <div id="optimizationResults" style="display:none;">
+            <!-- Key Metrics -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fas fa-percentage"></i></div>
+                    <div class="metric-content">
+                        <div class="metric-value" id="expectedReturn">-</div>
+                        <div class="metric-label">Exp. Annual Return</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fas fa-chart-area"></i></div>
+                    <div class="metric-content">
+                        <div class="metric-value" id="volatility">-</div>
+                        <div class="metric-label">Annual Volatility</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fas fa-trophy"></i></div>
+                    <div class="metric-content">
+                        <div class="metric-value" id="sharpeRatio">-</div>
+                        <div class="metric-label">Sharpe Ratio</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="charts-grid">
+                <div class="card chart-card">
+                    <h3><i class="fas fa-pie-chart"></i> Optimal Allocation</h3>
+                    <div class="chart-container">
+                        <canvas id="weightsChart"></canvas>
+                    </div>
+                </div>
+                <div class="card chart-card">
+                    <h3><i class="fas fa-list-ol"></i> Weights</h3>
+                    <div id="weightsTable" class="table-container"></div>
+                </div>
+            </div>
+
+            <!-- Historical Data Charts -->
+            <div class="card chart-card full-width">
+                <h3><i class="fas fa-chart-line"></i> Price History (Normalized)</h3>
+                <div class="chart-container large">
+                    <canvas id="pricesChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card chart-card full-width">
+                <h3><i class="fas fa-th"></i> Correlation Matrix</h3>
+                <div class="chart-container large">
+                    <canvas id="correlationChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Backtest Results -->
+        <div id="backtestResults" style="display:none;">
+            <div class="card chart-card full-width">
+                <h3><i class="fas fa-history"></i> Backtest Performance</h3>
+
+                <!-- Backtest Metrics -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fas fa-chart-line"></i></div>
+                        <div class="metric-content">
+                            <div class="metric-value" id="totalReturn">-</div>
+                            <div class="metric-label">Total Return</div>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fas fa-calendar-check"></i></div>
+                        <div class="metric-content">
+                            <div class="metric-value" id="annualReturn">-</div>
+                            <div class="metric-label">Annual Return</div>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fas fa-trophy"></i></div>
+                        <div class="metric-content">
+                            <div class="metric-value" id="backtestSharpe">-</div>
+                            <div class="metric-label">Sharpe Ratio</div>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fas fa-arrow-down"></i></div>
+                        <div class="metric-content">
+                            <div class="metric-value" id="maxDrawdown">-</div>
+                            <div class="metric-label">Max Drawdown</div>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fas fa-check"></i></div>
+                        <div class="metric-content">
+                            <div class="metric-value" id="winRate">-</div>
+                            <div class="metric-label">Win Rate</div>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fas fa-exchange-alt"></i></div>
+                        <div class="metric-content">
+                            <div class="metric-value" id="numTrades">-</div>
+                            <div class="metric-label">Trades</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="chart-container large" style="margin-top: 20px;">
+                    <canvas id="cumulativeReturnsChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card chart-card full-width">
+                <h3><i class="fas fa-water"></i> Drawdown Analysis</h3>
+                <div class="chart-container">
+                    <canvas id="drawdownChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card chart-card full-width">
+                <h3><i class="fas fa-table"></i> Detailed Metrics</h3>
+                <div id="detailedMetrics" class="table-container"></div>
+            </div>
+
+            <div class="card chart-card full-width">
+                <h3><i class="fas fa-exchange-alt"></i> Trade History</h3>
+                <div id="tradesTable" class="table-container"></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/app.js') }}?v=1.3"></script>
+{% endblock %}

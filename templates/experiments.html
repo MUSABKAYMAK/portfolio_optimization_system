@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+
+{% block title %}Experiments - Harmoni{% endblock %}
+
+{% block content %}
+<div class="hero-section experiments-hero">
+    <div class="container">
+        <h1><i class="fas fa-flask"></i> Model Validation & Experiments</h1>
+        <p class="hero-subtitle">Test and validate our portfolio optimization models with real data. Run experiments,
+            compare strategies, and assess model performance.</p>
+    </div>
+</div>
+
+<div class="container experiments-container">
+    <!-- Experiment Configuration -->
+    <div class="card experiment-config-card">
+        <div class="panel-header">
+            <h2><i class="fas fa-cogs"></i> Experiment Configuration</h2>
+        </div>
+
+        <div class="config-grid">
+            <!-- Portfolio Selection -->
+            <div class="form-group">
+                <label><i class="fas fa-briefcase"></i> Test Portfolio</label>
+                <select id="experimentPortfolio" class="form-control">
+                    <option value="">-- Select Portfolio --</option>
+                    <option value="custom">Custom Tickers</option>
+                </select>
+                <small class="help-text">Choose a preset portfolio or select "Custom Tickers"</small>
+            </div>
+
+            <!-- Custom Tickers -->
+            <div class="form-group" id="customTickersGroup" style="display: none;">
+                <label><i class="fas fa-edit"></i> Custom Tickers</label>
+                <input type="text" id="customTickersInput" class="form-control" placeholder="AAPL,GOOGL,MSFT">
+                <small class="help-text">Comma-separated ticker symbols</small>
+            </div>
+
+            <!-- Training Period -->
+            <div class="form-group">
+                <label><i class="fas fa-calendar-alt"></i> Training Start Date</label>
+                <input type="date" id="trainStartDate" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-calendar-check"></i> Training End Date</label>
+                <input type="date" id="trainEndDate" class="form-control">
+            </div>
+
+            <!-- Test Period -->
+            <div class="form-group">
+                <label><i class="fas fa-calendar-alt"></i> Test Start Date</label>
+                <input type="date" id="testStartDate" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-calendar-check"></i> Test End Date</label>
+                <input type="date" id="testEndDate" class="form-control">
+            </div>
+
+            <!-- Model Selection -->
+            <div class="form-group">
+                <label><i class="fas fa-brain"></i> ML Model</label>
+                <select id="mlModel" class="form-control">
+                    <option value="random_forest">Random Forest</option>
+                    <option value="xgboost">XGBoost</option>
+                    <option value="lightgbm">LightGBM</option>
+                    <option value="ensemble">Ensemble (All Models)</option>
+                </select>
+            </div>
+
+            <!-- Optimization Strategy -->
+            <div class="form-group">
+                <label><i class="fas fa-chart-line"></i> Optimization Strategy</label>
+                <select id="optStrategy" class="form-control">
+                    <option value="mean_variance">Mean-Variance</option>
+                    <option value="risk_parity">Risk Parity</option>
+                    <option value="black_litterman">Black-Litterman</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button id="runExperimentBtn" class="btn btn-primary">
+                <i class="fas fa-play"></i> Run Experiment
+            </button>
+            <button id="compareModelsBtn" class="btn btn-secondary" disabled>
+                <i class="fas fa-balance-scale"></i> Compare All Models
+            </button>
+            <button id="clearResultsBtn" class="btn btn-outline">
+                <i class="fas fa-trash"></i> Clear Results
+            </button>
+        </div>
+    </div>
+
+    <!-- Results Area -->
+    <div id="experimentResults" style="display: none;">
+        <!-- Experiment Summary -->
+        <div class="card results-summary-card">
+            <div class="panel-header">
+                <h2><i class="fas fa-chart-bar"></i> Experiment Results</h2>
+                <div class="experiment-info" id="experimentInfo"></div>
+            </div>
+
+            <!-- Key Metrics -->
+            <div class="metrics-grid" id="experimentMetrics">
+                <!-- Will be populated by JavaScript -->
+            </div>
+
+            <!-- Prediction vs Actual Chart -->
+            <div class="card chart-card full-width">
+                <h3><i class="fas fa-chart-line"></i> Predicted vs Actual Returns</h3>
+                <div class="chart-container">
+                    <canvas id="predictionChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Individual Asset Predictions -->
+            <div class="card chart-card full-width">
+                <h3><i class="fas fa-table"></i> Asset-Level Predictions</h3>
+                <div id="assetPredictionsTable" class="table-container"></div>
+            </div>
+
+            <!-- Error Analysis -->
+            <div class="card chart-card full-width">
+                <h3><i class="fas fa-exclamation-triangle"></i> Error Analysis</h3>
+                <div class="chart-container">
+                    <canvas id="errorChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Model Comparison (if comparing) -->
+        <div id="modelComparison" style="display: none;">
+            <div class="card comparison-card">
+                <div class="panel-header">
+                    <h2><i class="fas fa-balance-scale"></i> Model Comparison</h2>
+                </div>
+                <div id="comparisonTable" class="table-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div id="experimentLoading" class="loading-overlay-modern" style="display: none;">
+        <div class="loading-content">
+            <div class="spinner-modern">
+                <div class="spinner-dot"></div>
+                <div class="spinner-dot"></div>
+                <div class="spinner-dot"></div>
+            </div>
+            <h3 class="loading-title">Running Experiment</h3>
+            <p class="loading-message">Training models and validating predictions...</p>
+            <p class="loading-message" style="margin-top: 8px; font-size: 0.8125rem; opacity: 0.7;">This may take a few
+                minutes</p>
+        </div>
+    </div>
+
+    <!-- Instructions -->
+    <div class="card instructions-card">
+        <h3><i class="fas fa-info-circle"></i> How to Use</h3>
+        <ol class="instructions-list">
+            <li><strong>Select a Portfolio:</strong> Choose from presets or enter custom tickers</li>
+            <li><strong>Set Training Period:</strong> The period used to train the ML models</li>
+            <li><strong>Set Test Period:</strong> The period used to validate predictions (must be after training
+                period)</li>
+            <li><strong>Choose Model & Strategy:</strong> Select which ML model and optimization strategy to test</li>
+            <li><strong>Run Experiment:</strong> Click "Run Experiment" to start validation</li>
+            <li><strong>Compare Models:</strong> Use "Compare All Models" to see how different models perform</li>
+        </ol>
+        <div class="warning-box" style="margin-top: 20px;">
+            <p><strong>Note:</strong> Experiments use real historical data. Ensure test period is after training period
+                and that sufficient data is available for all selected assets.</p>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/experiments.js') }}"></script>
+{% endblock %}

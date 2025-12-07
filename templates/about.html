@@ -1,0 +1,542 @@
+{% extends "base.html" %}
+
+{% block title %}About - Harmoni{% endblock %}
+
+{% block content %}
+<div class="hero-section about-hero">
+    <div class="container">
+        <h1><i class="fas fa-info-circle"></i> About Harmoni</h1>
+        <p class="hero-subtitle">Your comprehensive guide to using our portfolio optimization platform</p>
+    </div>
+</div>
+
+<div class="container about-container">
+    <!-- Quick Start Guide -->
+    <div class="card guide-section">
+        <div class="section-header">
+            <h2><i class="fas fa-rocket"></i> Quick Start Guide</h2>
+        </div>
+        <div class="guide-content">
+            <div class="step-guide">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Select Your Assets</h3>
+                        <p>Choose how you want to select stocks:</p>
+                        <ul>
+                            <li><strong>Presets:</strong> Choose from curated portfolios (Tech Giants, Mag 7, Financial, etc.)</li>
+                            <li><strong>Search:</strong> Browse by category and select individual companies</li>
+                            <li><strong>Custom:</strong> Enter ticker symbols directly (e.g., AAPL,GOOGL,MSFT)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Set Your Date Range</h3>
+                        <p>Choose the historical period for analysis:</p>
+                        <ul>
+                            <li><strong>Start Date:</strong> When to begin collecting historical data</li>
+                            <li><strong>End Date:</strong> When to end the analysis period</li>
+                            <li><strong>Recommendation:</strong> Use at least 2-3 years of data for reliable results</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Choose Your Strategy</h3>
+                        <p>Select an optimization method:</p>
+                        <ul>
+                            <li><strong>Mean-Variance (Markowitz):</strong> Maximize return for a given risk level</li>
+                            <li><strong>Risk Parity:</strong> Balance risk contributions across assets</li>
+                            <li><strong>Black-Litterman:</strong> Combine market equilibrium with your views</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Configure Advanced Options (Optional)</h3>
+                        <p>Fine-tune your optimization:</p>
+                        <ul>
+                            <li><strong>Use ML Forecasts:</strong> Enable machine learning predictions for expected returns</li>
+                            <li><strong>Objective:</strong> Maximize Sharpe Ratio or Minimize Volatility</li>
+                            <li><strong>Rebalancing:</strong> How often to adjust portfolio weights (Monthly, Weekly, Quarterly)</li>
+                            <li><strong>Initial Capital:</strong> Starting investment amount for backtesting</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3>Run Optimization</h3>
+                        <p>Click "Run Optimization" to:</p>
+                        <ul>
+                            <li>Calculate optimal portfolio weights</li>
+                            <li>View expected returns and risk metrics</li>
+                            <li>See portfolio allocation charts</li>
+                            <li>Analyze historical price data and correlations</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <h3>Backtest Your Strategy</h3>
+                        <p>After optimization, click "Run Backtest" to:</p>
+                        <ul>
+                            <li>Simulate portfolio performance over the selected period</li>
+                            <li>View cumulative returns and drawdowns</li>
+                            <li>Analyze detailed performance metrics</li>
+                            <li>Review trade history and transaction costs</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Understanding Your Choices -->
+    <div class="card choices-section">
+        <div class="section-header">
+            <h2><i class="fas fa-question-circle"></i> Understanding Your Choices</h2>
+        </div>
+
+        <div class="choices-content">
+            <!-- Asset Selection Methods -->
+            <div class="choice-category">
+                <h3><i class="fas fa-briefcase"></i> Asset Selection Methods</h3>
+                
+                <div class="choice-card">
+                    <h4><i class="fas fa-layer-group"></i> Preset Portfolios</h4>
+                    <p><strong>What it is:</strong> Pre-configured portfolios based on popular investment themes.</p>
+                    <p><strong>When to use:</strong> Quick start, following market trends, or testing standard strategies.</p>
+                    <p><strong>Examples:</strong></p>
+                    <ul>
+                        <li><strong>Tech Giants:</strong> AAPL, GOOGL, MSFT, AMZN, META - Major technology companies</li>
+                        <li><strong>Mag 7:</strong> The "Magnificent 7" mega-cap tech stocks</li>
+                        <li><strong>Financial:</strong> Major banks and financial institutions</li>
+                        <li><strong>Healthcare:</strong> Pharmaceutical and healthcare companies</li>
+                        <li><strong>Diversified:</strong> Mix of stocks, bonds, gold, and real estate ETFs</li>
+                    </ul>
+                </div>
+
+                <div class="choice-card">
+                    <h4><i class="fas fa-search"></i> Category Search</h4>
+                    <p><strong>What it is:</strong> Browse 600+ companies organized by sector and select your own portfolio.</p>
+                    <p><strong>When to use:</strong> When you want to build a custom portfolio from scratch.</p>
+                    <p><strong>How it works:</strong></p>
+                    <ol>
+                        <li>Browse categories (Technology, Healthcare, Financial Services, etc.)</li>
+                        <li>Click a category to see all companies in that sector</li>
+                        <li>Search for specific companies by name or ticker</li>
+                        <li>Select companies by clicking checkboxes</li>
+                        <li>Selected companies appear as tags at the bottom</li>
+                    </ol>
+                    <p><strong>Tip:</strong> You can select companies from multiple categories to build a diversified portfolio.</p>
+                </div>
+
+                <div class="choice-card">
+                    <h4><i class="fas fa-edit"></i> Custom Tickers</h4>
+                    <p><strong>What it is:</strong> Enter ticker symbols directly, separated by commas.</p>
+                    <p><strong>When to use:</strong> When you already know exactly which stocks you want to analyze.</p>
+                    <p><strong>Format:</strong> <code>AAPL,GOOGL,MSFT,AMZN</code></p>
+                    <p><strong>Tips:</strong></p>
+                    <ul>
+                        <li>Use uppercase ticker symbols</li>
+                        <li>Separate with commas (no spaces needed)</li>
+                        <li>Maximum recommended: 20-30 stocks for best performance</li>
+                        <li>Ensure all tickers are valid and actively traded</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Optimization Strategies -->
+            <div class="choice-category">
+                <h3><i class="fas fa-chart-line"></i> Optimization Strategies</h3>
+                
+                <div class="choice-card">
+                    <h4><i class="fas fa-balance-scale"></i> Mean-Variance (Markowitz)</h4>
+                    <p><strong>What it does:</strong> Finds the optimal balance between expected return and risk.</p>
+                    <p><strong>Best for:</strong> Long-term investors seeking maximum risk-adjusted returns.</p>
+                    <p><strong>How it works:</strong></p>
+                    <ul>
+                        <li>Uses historical returns to estimate expected returns</li>
+                        <li>Calculates covariance matrix to measure risk</li>
+                        <li>Finds portfolio on the "Efficient Frontier"</li>
+                        <li>Maximizes Sharpe Ratio (return per unit of risk)</li>
+                    </ul>
+                    <p><strong>Objectives:</strong></p>
+                    <ul>
+                        <li><strong>Maximize Sharpe Ratio:</strong> Best risk-adjusted return (default)</li>
+                        <li><strong>Minimize Volatility:</strong> Lowest risk portfolio</li>
+                    </ul>
+                    <p><strong>Limitations:</strong> Can be sensitive to input estimates. We limit maximum weight to 40% per asset to ensure diversification.</p>
+                </div>
+
+                <div class="choice-card">
+                    <h4><i class="fas fa-shield-alt"></i> Risk Parity</h4>
+                    <p><strong>What it does:</strong> Allocates capital so each asset contributes equally to portfolio risk.</p>
+                    <p><strong>Best for:</strong> Risk-averse investors, market downturns, balanced exposure.</p>
+                    <p><strong>How it works:</strong></p>
+                    <ul>
+                        <li>Calculates risk contribution of each asset</li>
+                        <li>Adjusts weights until all assets contribute equally to risk</li>
+                        <li>Volatile assets get smaller weights</li>
+                        <li>Stable assets get larger weights</li>
+                    </ul>
+                    <p><strong>Advantages:</strong></p>
+                    <ul>
+                        <li>More balanced risk exposure</li>
+                        <li>Less sensitive to market crashes in any single asset</li>
+                        <li>Often achieves higher Sharpe ratios</li>
+                        <li>Doesn't require expected return estimates</li>
+                    </ul>
+                    <p><strong>Note:</strong> May require leverage to achieve target returns, as it reduces exposure to high-return assets.</p>
+                </div>
+
+                <div class="choice-card">
+                    <h4><i class="fas fa-brain"></i> Black-Litterman</h4>
+                    <p><strong>What it does:</strong> Combines market equilibrium with your investment views.</p>
+                    <p><strong>Best for:</strong> Investors with market opinions, more stable portfolios.</p>
+                    <p><strong>How it works:</strong></p>
+                    <ul>
+                        <li>Starts with market-capitalization weighted portfolio (market equilibrium)</li>
+                        <li>Allows you to express views (e.g., "Tech will outperform by 3%")</li>
+                        <li>Combines market wisdom with your views using Bayesian statistics</li>
+                        <li>Produces more stable, intuitive portfolios</li>
+                    </ul>
+                    <p><strong>Advantages:</strong></p>
+                    <ul>
+                        <li>More stable weights than pure Mean-Variance</li>
+                        <li>Incorporates market information</li>
+                        <li>Less extreme allocations (avoids 100% in one asset)</li>
+                        <li>Can incorporate your investment views</li>
+                    </ul>
+                    <p><strong>Note:</strong> Currently uses market equilibrium without explicit views. Views can be added programmatically.</p>
+                </div>
+            </div>
+
+            <!-- Advanced Options -->
+            <div class="choice-category">
+                <h3><i class="fas fa-cog"></i> Advanced Options Explained</h3>
+                
+                <div class="choice-card">
+                    <h4><i class="fas fa-robot"></i> Use Machine Learning Forecasts</h4>
+                    <p><strong>What it does:</strong> Uses ML models to predict future returns instead of using historical averages.</p>
+                    <p><strong>How it works:</strong></p>
+                    <ul>
+                        <li>Trains Random Forest models on 200+ technical indicators</li>
+                        <li>Makes predictions for each asset's expected return</li>
+                        <li>Uses these predictions in optimization instead of historical means</li>
+                        <li>Can improve accuracy, especially for short-term predictions</li>
+                    </ul>
+                    <p><strong>When to use:</strong></p>
+                    <ul>
+                        <li>When you want to incorporate forward-looking predictions</li>
+                        <li>For portfolios where technical analysis matters</li>
+                        <li>When historical returns may not reflect future expectations</li>
+                    </ul>
+                    <p><strong>Trade-off:</strong> Adds computation time but may improve portfolio performance.</p>
+                </div>
+
+                <div class="choice-card">
+                    <h4><i class="fas fa-bullseye"></i> Objective (Mean-Variance only)</h4>
+                    <p><strong>Maximize Sharpe Ratio:</strong></p>
+                    <ul>
+                        <li>Finds portfolio with best risk-adjusted return</li>
+                        <li>Formula: (Return - Risk-free rate) / Volatility</li>
+                        <li>Higher Sharpe = better risk-adjusted performance</li>
+                        <li><strong>Best for:</strong> Most investors seeking optimal risk-return tradeoff</li>
+                    </ul>
+                    <p><strong>Minimize Volatility:</strong></p>
+                    <ul>
+                        <li>Finds portfolio with lowest risk (volatility)</li>
+                        <li>Prioritizes stability over returns</li>
+                        <li><strong>Best for:</strong> Risk-averse investors, retirement portfolios, capital preservation</li>
+                    </ul>
+                </div>
+
+                <div class="choice-card">
+                    <h4><i class="fas fa-sync-alt"></i> Rebalancing Frequency</h4>
+                    <p><strong>What it means:</strong> How often the portfolio weights are adjusted back to target allocations.</p>
+                    <p><strong>Options:</strong></p>
+                    <ul>
+                        <li><strong>Monthly:</strong> Rebalance every month (recommended)</li>
+                        <li><strong>Weekly:</strong> More frequent adjustments, higher transaction costs</li>
+                        <li><strong>Quarterly:</strong> Less frequent, lower costs, but weights may drift</li>
+                    </ul>
+                    <p><strong>Trade-offs:</strong></p>
+                    <ul>
+                        <li>More frequent = better tracking of optimal weights, but higher costs</li>
+                        <li>Less frequent = lower costs, but weights drift from optimal</li>
+                        <li>Monthly is usually the sweet spot for most strategies</li>
+                    </ul>
+                </div>
+
+                <div class="choice-card">
+                    <h4><i class="fas fa-dollar-sign"></i> Initial Capital</h4>
+                    <p><strong>What it means:</strong> The starting investment amount for backtesting simulations.</p>
+                    <p><strong>Purpose:</strong> Used to calculate dollar amounts in portfolio allocation and backtest results.</p>
+                    <p><strong>Default:</strong> $100,000</p>
+                    <p><strong>Note:</strong> This doesn't affect optimization weights (which are percentages), only the dollar calculations in results.</p>
+                </div>
+            </div>
+
+            <!-- Understanding Results -->
+            <div class="choice-category">
+                <h3><i class="fas fa-chart-bar"></i> Understanding Your Results</h3>
+                
+                <div class="choice-card">
+                    <h4><i class="fas fa-percentage"></i> Expected Annual Return</h4>
+                    <p><strong>What it means:</strong> The predicted average annual return of your optimized portfolio.</p>
+                    <p><strong>How it's calculated:</strong> Weighted average of expected returns from all assets in the portfolio.</p>
+                    <p><strong>Example:</strong> 15% means the portfolio is expected to return 15% per year on average.</p>
+                    <p><strong>Note:</strong> This is an estimate based on historical data or ML predictions. Actual returns will vary.</p>
+                </div>
+
+                <div class="choice-card">
+                    <h4><i class="fas fa-chart-area"></i> Annual Volatility</h4>
+                    <p><strong>What it means:</strong> A measure of how much the portfolio value is expected to fluctuate.</p>
+                    <p><strong>How it's calculated:</strong> Standard deviation of returns, annualized.</p>
+                    <p><strong>Interpretation:</strong></p>
+                    <ul>
+                        <li>Lower volatility = more stable, predictable returns</li>
+                        <li>Higher volatility = more uncertainty, larger swings</li>
+                        <li>Typical stock portfolio: 15-25% annual volatility</li>
+                        <li>Bond portfolio: 5-10% annual volatility</li>
+                    </ul>
+                </div>
+
+                <div class="choice-card">
+                    <h4><i class="fas fa-trophy"></i> Sharpe Ratio</h4>
+                    <p><strong>What it means:</strong> Measures risk-adjusted return. Higher is better.</p>
+                    <p><strong>Formula:</strong> (Return - Risk-free rate) / Volatility</p>
+                    <p><strong>Interpretation:</strong></p>
+                    <ul>
+                        <li>&lt; 1: Poor risk-adjusted return</li>
+                        <li>1-2: Good</li>
+                        <li>2-3: Very good</li>
+                        <li>&gt; 3: Excellent</li>
+                    </ul>
+                    <p><strong>Why it matters:</strong> A portfolio with 20% return and 20% volatility (Sharpe = 1) is better than one with 15% return and 15% volatility (Sharpe = 1) because you get more return per unit of risk.</p>
+                </div>
+
+                <div class="choice-card">
+                    <h4><i class="fas fa-pie-chart"></i> Portfolio Weights</h4>
+                    <p><strong>What it means:</strong> The percentage of your portfolio allocated to each asset.</p>
+                    <p><strong>Example:</strong> If AAPL weight is 0.25 (25%), you should invest 25% of your capital in Apple stock.</p>
+                    <p><strong>Constraints:</strong></p>
+                    <ul>
+                        <li>All weights sum to 100%</li>
+                        <li>Mean-Variance: Maximum 40% per asset (ensures diversification)</li>
+                        <li>All weights are non-negative (no short selling)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Backtesting Explained -->
+            <div class="choice-category">
+                <h3><i class="fas fa-history"></i> Understanding Backtesting</h3>
+                
+                <div class="choice-card">
+                    <h4><i class="fas fa-play-circle"></i> What is Backtesting?</h4>
+                    <p><strong>Definition:</strong> Simulating how your portfolio strategy would have performed using historical data.</p>
+                    <p><strong>Purpose:</strong> Validate that your optimization strategy works before risking real money.</p>
+                    <p><strong>How it works:</strong></p>
+                    <ol>
+                        <li>Takes your optimized portfolio weights</li>
+                        <li>Simulates investing at the start date</li>
+                        <li>Rebalances according to your chosen frequency</li>
+                        <li>Tracks performance day-by-day</li>
+                        <li>Calculates returns, drawdowns, and all metrics</li>
+                    </ol>
+                </div>
+
+                <div class="choice-card">
+                    <h4><i class="fas fa-chart-line"></i> Backtest Metrics Explained</h4>
+                    <div class="metrics-explanation-grid">
+                        <div class="metric-explanation">
+                            <h5>Total Return</h5>
+                            <p>The overall percentage gain or loss over the entire backtest period.</p>
+                        </div>
+                        <div class="metric-explanation">
+                            <h5>Annual Return</h5>
+                            <p>Total return converted to an annualized rate for comparison.</p>
+                        </div>
+                        <div class="metric-explanation">
+                            <h5>Max Drawdown</h5>
+                            <p>The largest peak-to-trough decline. Shows worst-case loss scenario.</p>
+                        </div>
+                        <div class="metric-explanation">
+                            <h5>Sharpe Ratio</h5>
+                            <p>Risk-adjusted return. Measures return per unit of risk.</p>
+                        </div>
+                        <div class="metric-explanation">
+                            <h5>Sortino Ratio</h5>
+                            <p>Like Sharpe, but only penalizes downside volatility.</p>
+                        </div>
+                        <div class="metric-explanation">
+                            <h5>Win Rate</h5>
+                            <p>Percentage of profitable periods. Higher is generally better.</p>
+                        </div>
+                        <div class="metric-explanation">
+                            <h5>Number of Trades</h5>
+                            <p>How many times the portfolio was rebalanced. Affects transaction costs.</p>
+                        </div>
+                        <div class="metric-explanation">
+                            <h5>Total Costs</h5>
+                            <p>Cumulative transaction costs from all rebalancing trades.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="choice-card">
+                    <h4><i class="fas fa-exchange-alt"></i> Trade History</h4>
+                    <p><strong>What it shows:</strong> Detailed record of every rebalancing trade.</p>
+                    <p><strong>Information included:</strong></p>
+                    <ul>
+                        <li><strong>Date:</strong> When the trade occurred</li>
+                        <li><strong>Portfolio Value:</strong> Total portfolio value at that time</li>
+                        <li><strong>Transaction Cost:</strong> Cost of executing the rebalancing</li>
+                        <li><strong>Changes:</strong> What assets were bought/sold and by how much</li>
+                    </ul>
+                    <p><strong>Example:</strong> "BUY AAPL +5.2%; SELL GOOGL -3.1%" means you increased Apple allocation by 5.2% and decreased Google by 3.1%.</p>
+                </div>
+            </div>
+
+            <!-- Best Practices -->
+            <div class="choice-category">
+                <h3><i class="fas fa-lightbulb"></i> Best Practices & Tips</h3>
+                
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <i class="fas fa-calendar-alt"></i>
+                        <h4>Use Sufficient Data</h4>
+                        <p>Use at least 2-3 years of historical data for reliable optimization. More data generally leads to more stable results.</p>
+                    </div>
+
+                    <div class="tip-card">
+                        <i class="fas fa-layer-group"></i>
+                        <h4>Diversify Your Portfolio</h4>
+                        <p>Don't put all your eggs in one basket. Select assets from different sectors to reduce risk.</p>
+                    </div>
+
+                    <div class="tip-card">
+                        <i class="fas fa-sync-alt"></i>
+                        <h4>Rebalance Regularly</h4>
+                        <p>Monthly rebalancing is usually optimal. More frequent = higher costs, less frequent = weights drift.</p>
+                    </div>
+
+                    <div class="tip-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>Backtest Before Investing</h4>
+                        <p>Always run backtests to see how your strategy would have performed. Past performance doesn't guarantee future results, but it helps validate your approach.</p>
+                    </div>
+
+                    <div class="tip-card">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h4>Understand the Limitations</h4>
+                        <p>Models are based on historical data. Market conditions change, and extreme events can occur. Use results as guidance, not guarantees.</p>
+                    </div>
+
+                    <div class="tip-card">
+                        <i class="fas fa-dollar-sign"></i>
+                        <h4>Consider Transaction Costs</h4>
+                        <p>High-frequency rebalancing can eat into returns through transaction costs. Balance frequency with costs.</p>
+                    </div>
+
+                    <div class="tip-card">
+                        <i class="fas fa-robot"></i>
+                        <h4>ML Forecasts Can Help</h4>
+                        <p>Enable ML forecasts for potentially better predictions, especially for portfolios with technical indicators that matter.</p>
+                    </div>
+
+                    <div class="tip-card">
+                        <i class="fas fa-balance-scale"></i>
+                        <h4>Compare Strategies</h4>
+                        <p>Try different optimization methods (Mean-Variance, Risk Parity, Black-Litterman) to see which works best for your goals.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Common Questions -->
+            <div class="choice-category">
+                <h3><i class="fas fa-question"></i> Frequently Asked Questions</h3>
+                
+                <div class="faq-item">
+                    <h4>Q: How many stocks should I include in my portfolio?</h4>
+                    <p><strong>A:</strong> For optimal diversification, 10-30 stocks is usually ideal. Too few (less than 5) increases risk, too many (more than 50) provides diminishing diversification benefits and can be hard to manage.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Q: Why does Mean-Variance sometimes allocate 40% to one stock?</h4>
+                    <p><strong>A:</strong> We limit maximum allocation to 40% per asset to ensure diversification. Without this limit, Mean-Variance could allocate 100% to a single high-performing asset, which is too risky.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Q: Should I use ML forecasts or historical returns?</h4>
+                    <p><strong>A:</strong> ML forecasts can improve predictions, especially for portfolios where technical indicators matter. However, they add computation time. Start with historical returns, then try ML forecasts to compare.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Q: What's the difference between Sharpe and Sortino ratios?</h4>
+                    <p><strong>A:</strong> Sharpe penalizes all volatility (both up and down). Sortino only penalizes downside volatility. Sortino is better for strategies with asymmetric returns (big wins, small losses).</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Q: Can I use this for real trading?</h4>
+                    <p><strong>A:</strong> This tool is for educational and research purposes. Always consult with financial advisors before making investment decisions. Past performance doesn't guarantee future results.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Q: Why are my backtest results different from optimization results?</h4>
+                    <p><strong>A:</strong> Optimization shows expected performance based on historical statistics. Backtesting shows actual simulated performance, which includes transaction costs, rebalancing effects, and real market movements.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Q: How accurate are the ML predictions?</h4>
+                    <p><strong>A:</strong> Based on our validation experiments, ML models achieve 2-3% error on portfolio-level returns for tech and financial portfolios. Accuracy varies by sector and market conditions.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Q: What if a stock I select has insufficient data?</h4>
+                    <p><strong>A:</strong> The system will attempt to download data for all selected tickers. If data is unavailable or insufficient, you'll receive an error message. Try selecting alternative tickers or adjusting your date range.</p>
+                </div>
+            </div>
+
+            <!-- Getting Help -->
+            <div class="choice-category">
+                <h3><i class="fas fa-life-ring"></i> Getting Help</h3>
+                
+                <div class="help-section">
+                    <div class="help-card">
+                        <i class="fas fa-book"></i>
+                        <h4>Learn Section</h4>
+                        <p>Visit the <a href="/learn">Learn</a> page for in-depth explanations of portfolio optimization theory, risk metrics, and machine learning models.</p>
+                    </div>
+
+                    <div class="help-card">
+                        <i class="fas fa-flask"></i>
+                        <h4>Experiments Section</h4>
+                        <p>Use the <a href="/experiments">Experiments</a> page to validate models, compare strategies, and assess performance with your own data.</p>
+                    </div>
+
+                    <div class="help-card">
+                        <i class="fas fa-code"></i>
+                        <h4>Technical Documentation</h4>
+                        <p>Check the project's README and architecture documentation for technical details and implementation information.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

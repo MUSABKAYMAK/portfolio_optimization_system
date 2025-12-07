@@ -1,0 +1,1062 @@
+{% extends "base.html" %}
+
+{% block title %}Learn - Harmoni{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="container">
+        <h1>Master the Art of Portfolio Optimization</h1>
+        <p class="hero-subtitle">A comprehensive guide to modern portfolio theory, risk management, and quantitative investing strategies.</p>
+    </div>
+</div>
+
+<div class="container learn-container">
+    <!-- Navigation for Learn Page -->
+    <div class="learn-nav">
+        <button class="learn-tab active" onclick="showTab('mpt')">Modern Portfolio Theory</button>
+        <button class="learn-tab" onclick="showTab('risk-parity')">Risk Parity</button>
+        <button class="learn-tab" onclick="showTab('black-litterman')">Black-Litterman</button>
+        <button class="learn-tab" onclick="showTab('ml')">Machine Learning</button>
+        <button class="learn-tab" onclick="showTab('metrics')">Risk Metrics</button>
+        <button class="learn-tab" onclick="showTab('backtesting')">Backtesting</button>
+        <button class="learn-tab" onclick="showTab('glossary')">Glossary</button>
+    </div>
+
+    <!-- Content Sections -->
+    <div class="learn-content">
+        
+        <!-- Modern Portfolio Theory -->
+        <div id="mpt" class="tab-content active">
+            <div class="concept-card">
+                <div class="concept-header">
+                    <i class="fas fa-balance-scale"></i>
+                    <h2>Modern Portfolio Theory (Mean-Variance Optimization)</h2>
+                </div>
+                <div class="concept-body">
+                    <p class="concept-intro">
+                        <strong>The Foundation:</strong> Developed by Harry Markowitz in 1952, Modern Portfolio Theory (MPT) revolutionized investment management and earned him the Nobel Prize in Economics in 1990. The core principle: <em>"Don't put all your eggs in one basket"</em> - but do it mathematically.
+                    </p>
+
+                    <h3 class="section-title"><i class="fas fa-lightbulb"></i> Core Principles</h3>
+                    
+                    <div class="explanation-grid">
+                        <div class="explanation-item">
+                            <h3><i class="fas fa-chart-line"></i> Expected Return</h3>
+                            <p>The weighted average of expected returns from all assets in the portfolio. Calculated as:</p>
+                            <div class="formula-box">
+                                E(R<sub>p</sub>) = Σ w<sub>i</sub> × E(R<sub>i</sub>)
+                            </div>
+                            <p>Where w<sub>i</sub> is the weight of asset i and E(R<sub>i</sub>) is its expected return.</p>
+                        </div>
+                        <div class="explanation-item">
+                            <h3><i class="fas fa-bolt"></i> Risk (Volatility)</h3>
+                            <p>Measured as standard deviation of returns. Portfolio volatility accounts for correlations:</p>
+                            <div class="formula-box">
+                                σ<sub>p</sub> = √(Σ<sub>i</sub> Σ<sub>j</sub> w<sub>i</sub> w<sub>j</sub> σ<sub>ij</sub>)
+                            </div>
+                            <p>Lower correlation between assets reduces overall portfolio risk through diversification.</p>
+                        </div>
+                        <div class="explanation-item">
+                            <h3><i class="fas fa-project-diagram"></i> Diversification</h3>
+                            <p>The reduction of risk by combining assets with low or negative correlations. The key insight: portfolio risk can be less than the weighted average of individual asset risks.</p>
+                            <p><strong>Example:</strong> A portfolio of 50% tech stocks and 50% utility stocks is less risky than 100% tech stocks, even if utilities have higher individual volatility.</p>
+                        </div>
+                    </div>
+
+                    <h3 class="section-title"><i class="fas fa-chart-area"></i> The Efficient Frontier</h3>
+                    <div class="highlight-box">
+                        <p>
+                            The Efficient Frontier is a curve on a risk-return graph that represents the set of optimal portfolios. These portfolios offer:
+                        </p>
+                        <ul class="feature-list">
+                            <li><strong>Maximum return</strong> for a given level of risk</li>
+                            <li><strong>Minimum risk</strong> for a given level of return</li>
+                        </ul>
+                        <p>
+                            Any portfolio below the efficient frontier is suboptimal - you could achieve higher returns for the same risk, or lower risk for the same returns. Portfolios above the frontier are theoretically impossible.
+                        </p>
+                    </div>
+
+                    <h3 class="section-title"><i class="fas fa-trophy"></i> Optimization Objectives</h3>
+                    <div class="objectives-grid">
+                        <div class="objective-card">
+                            <h4><i class="fas fa-arrow-up"></i> Maximize Sharpe Ratio</h4>
+                            <p>Finds the portfolio with the best risk-adjusted return:</p>
+                            <div class="formula-box small">
+                                Sharpe = (R<sub>p</sub> - R<sub>f</sub>) / σ<sub>p</sub>
+                            </div>
+                            <p>Where R<sub>f</sub> is the risk-free rate. This is the most common objective for long-term investors.</p>
+                        </div>
+                        <div class="objective-card">
+                            <h4><i class="fas fa-shield-alt"></i> Minimize Volatility</h4>
+                            <p>Finds the portfolio with the lowest risk, regardless of return. Ideal for:</p>
+                            <ul>
+                                <li>Risk-averse investors</li>
+                                <li>Retirement portfolios</li>
+                                <li>Capital preservation strategies</li>
+                            </ul>
+                        </div>
+                        <div class="objective-card">
+                            <h4><i class="fas fa-bullseye"></i> Target Return</h4>
+                            <p>Finds the portfolio with minimum risk that achieves a specific return target. Useful when you have specific financial goals.</p>
+                        </div>
+                    </div>
+
+                    <h3 class="section-title"><i class="fas fa-exclamation-triangle"></i> Limitations & Assumptions</h3>
+                    <div class="warning-box">
+                        <h4>Key Assumptions (Not Always True in Reality):</h4>
+                        <ul>
+                            <li><strong>Normal Distribution:</strong> Assumes returns follow a normal distribution, but real markets have fat tails and skewness</li>
+                            <li><strong>Rational Investors:</strong> Assumes all investors are rational and risk-averse</li>
+                            <li><strong>Static Correlations:</strong> Assumes correlations remain constant, but they change during crises</li>
+                            <li><strong>Perfect Information:</strong> Assumes accurate estimates of expected returns and covariances</li>
+                            <li><strong>No Transaction Costs:</strong> Ignores trading fees and market impact</li>
+                        </ul>
+                        <p><strong>Practical Impact:</strong> MPT portfolios can be sensitive to input estimates. Small errors in expected returns can lead to large changes in optimal weights.</p>
+                    </div>
+
+                    <h3 class="section-title"><i class="fas fa-cogs"></i> Practical Implementation</h3>
+                    <div class="implementation-box">
+                        <h4>Step-by-Step Process:</h4>
+                        <ol class="numbered-list">
+                            <li><strong>Data Collection:</strong> Gather historical price data for all assets in your universe</li>
+                            <li><strong>Calculate Returns:</strong> Compute daily or monthly returns for each asset</li>
+                            <li><strong>Estimate Parameters:</strong> Calculate mean returns and covariance matrix from historical data</li>
+                            <li><strong>Set Constraints:</strong> Define constraints (e.g., long-only, max weight per asset, sector limits)</li>
+                            <li><strong>Optimize:</strong> Use quadratic programming to find optimal weights</li>
+                            <li><strong>Validate:</strong> Backtest the portfolio to verify performance</li>
+                            <li><strong>Rebalance:</strong> Periodically rebalance to maintain target weights</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Risk Parity -->
+        <div id="risk-parity" class="tab-content">
+            <div class="concept-card">
+                <div class="concept-header">
+                    <i class="fas fa-shield-alt"></i>
+                    <h2>Risk Parity</h2>
+                </div>
+                <div class="concept-body">
+                    <p class="concept-intro">
+                        <strong>The Core Innovation:</strong> Traditional portfolios balance <em>capital</em>, but Risk Parity balances <em>risk contribution</em>. This approach gained fame through Ray Dalio's "All Weather" fund at Bridgewater Associates.
+                    </p>
+
+                    <h3 class="section-title"><i class="fas fa-balance-scale"></i> The Problem with Traditional Allocation</h3>
+                    <p>
+                        In a traditional 60/40 portfolio (60% stocks, 40% bonds), the allocation is based on capital. However, stocks are typically 3-4 times more volatile than bonds. This means:
+                    </p>
+                    <ul>
+                        <li>Stocks might contribute 85-90% of portfolio risk</li>
+                        <li>Bonds contribute only 10-15% of portfolio risk</li>
+                        <li>The portfolio is heavily exposed to equity market crashes</li>
+                    </ul>
+
+                    <div class="comparison-box">
+                        <div class="comparison-item">
+                            <h4>Traditional 60/40 Portfolio</h4>
+                            <div class="bar-container">
+                                <div class="bar stocks" style="width: 60%">60% Capital - Stocks</div>
+                                <div class="bar bonds" style="width: 40%">40% Capital - Bonds</div>
+                            </div>
+                            <div class="risk-breakdown">
+                                <strong>Risk Contribution:</strong>
+                                <div class="bar-container" style="margin-top: 8px;">
+                                    <div class="bar stocks" style="width: 88%">88% Risk - Stocks</div>
+                                    <div class="bar bonds" style="width: 12%">12% Risk - Bonds</div>
+                                </div>
+                            </div>
+                            <p class="small">Money is balanced, but risk is dominated by stocks.</p>
+                        </div>
+                        <div class="comparison-item">
+                            <h4>Risk Parity Portfolio</h4>
+                            <div class="bar-container">
+                                <div class="bar stocks" style="width: 30%">30% Capital - Stocks</div>
+                                <div class="bar bonds" style="width: 70%">70% Capital - Bonds</div>
+                            </div>
+                            <div class="risk-breakdown">
+                                <strong>Risk Contribution:</strong>
+                                <div class="bar-container" style="margin-top: 8px;">
+                                    <div class="bar stocks" style="width: 50%">50% Risk - Stocks</div>
+                                    <div class="bar bonds" style="width: 50%">50% Risk - Bonds</div>
+                                </div>
+                            </div>
+                            <p class="small">Money is uneven, but risk contribution is equal.</p>
+                        </div>
+                    </div>
+
+                    <h3 class="section-title"><i class="fas fa-calculator"></i> Mathematical Foundation</h3>
+                    <p>
+                        Risk Parity seeks to equalize the marginal risk contribution of each asset. The risk contribution of asset i is:
+                    </p>
+                    <div class="formula-box">
+                        RC<sub>i</sub> = w<sub>i</sub> × (∂σ<sub>p</sub>/∂w<sub>i</sub>)
+                    </div>
+                    <p>
+                        Where w<sub>i</sub> is the weight of asset i and ∂σ<sub>p</sub>/∂w<sub>i</sub> is the marginal contribution to portfolio volatility.
+                    </p>
+                    <p>
+                        The optimization problem is to find weights such that:
+                    </p>
+                    <div class="formula-box">
+                        RC<sub>1</sub> = RC<sub>2</sub> = ... = RC<sub>n</sub>
+                    </div>
+
+                    <h3 class="section-title"><i class="fas fa-sitemap"></i> Hierarchical Risk Parity (HRP)</h3>
+                    <p>
+                        An advanced variant that uses hierarchical clustering to group similar assets and allocate risk more intelligently:
+                    </p>
+                    <ol>
+                        <li><strong>Clustering:</strong> Group assets by correlation similarity using hierarchical clustering</li>
+                        <li><strong>Quasi-Diagonalization:</strong> Reorder the covariance matrix to place similar assets together</li>
+                        <li><strong>Recursive Bisection:</strong> Allocate risk recursively, splitting the portfolio into two groups at each step</li>
+                    </ol>
+                    <p>
+                        HRP is more robust to estimation errors and produces more stable portfolios than traditional Risk Parity.
+                    </p>
+
+                    <h3 class="section-title"><i class="fas fa-check-circle"></i> Advantages</h3>
+                    <div class="advantages-list">
+                        <div class="advantage-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <div>
+                                <h4>Better Risk Control</h4>
+                                <p>No single asset dominates portfolio risk, providing more balanced exposure</p>
+                            </div>
+                        </div>
+                        <div class="advantage-item">
+                            <i class="fas fa-chart-line"></i>
+                            <div>
+                                <h4>Improved Risk-Adjusted Returns</h4>
+                                <p>Often achieves higher Sharpe ratios than traditional portfolios</p>
+                            </div>
+                        </div>
+                        <div class="advantage-item">
+                            <i class="fas fa-balance-scale"></i>
+                            <div>
+                                <h4>More Stable Performance</h4>
+                                <p>Less sensitive to market crashes in any single asset class</p>
+                            </div>
+                        </div>
+                        <div class="advantage-item">
+                            <i class="fas fa-cog"></i>
+                            <div>
+                                <h4>Less Sensitive to Inputs</h4>
+                                <p>Doesn't require expected return estimates, only covariance matrix</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="section-title"><i class="fas fa-exclamation-circle"></i> Considerations</h3>
+                    <div class="warning-box">
+                        <ul>
+                            <li><strong>Lower Expected Returns:</strong> By reducing exposure to high-return assets, Risk Parity may underperform in bull markets</li>
+                            <li><strong>Leverage Often Required:</strong> To achieve target returns, Risk Parity portfolios often need leverage (borrowing money)</li>
+                            <li><strong>Correlation Breakdown:</strong> During crises, correlations can spike, reducing diversification benefits</li>
+                            <li><strong>Complexity:</strong> More complex to implement and explain than traditional allocation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Black-Litterman -->
+        <div id="black-litterman" class="tab-content">
+            <div class="concept-card">
+                <div class="concept-header">
+                    <i class="fas fa-brain"></i>
+                    <h2>Black-Litterman Model</h2>
+                </div>
+                <div class="concept-body">
+                    <p class="concept-intro">
+                        <strong>The Innovation:</strong> Developed by Fischer Black and Robert Litterman at Goldman Sachs in 1990, this model combines market equilibrium with investor views to create more stable and intuitive portfolios than pure Mean-Variance optimization.
+                    </p>
+
+                    <h3 class="section-title"><i class="fas fa-question-circle"></i> The Problem with Mean-Variance</h3>
+                    <p>
+                        Traditional Mean-Variance optimization has several issues:
+                    </p>
+                    <ul>
+                        <li><strong>Extreme Weights:</strong> Often produces concentrated portfolios (100% in one asset, 0% in others)</li>
+                        <li><strong>Input Sensitivity:</strong> Small changes in expected returns cause large changes in optimal weights</li>
+                        <li><strong>Counter-Intuitive:</strong> May suggest shorting assets with positive expected returns</li>
+                        <li><strong>Estimation Error:</strong> Historical means are poor predictors of future returns</li>
+                    </ul>
+
+                    <h3 class="section-title"><i class="fas fa-lightbulb"></i> The Black-Litterman Solution</h3>
+                    <p>
+                        Black-Litterman addresses these issues by:
+                    </p>
+                    <ol>
+                        <li><strong>Starting with Market Equilibrium:</strong> Uses the market portfolio (capitalization-weighted) as a neutral starting point</li>
+                        <li><strong>Incorporating Views:</strong> Allows investors to express their views on specific assets or factors</li>
+                        <li><strong>Bayesian Updating:</strong> Combines market equilibrium and views using Bayesian statistics</li>
+                    </ol>
+
+                    <h3 class="section-title"><i class="fas fa-calculator"></i> Mathematical Framework</h3>
+                    <p>
+                        The model starts with the market-implied expected returns (reverse optimization):
+                    </p>
+                    <div class="formula-box">
+                        Π = λ × Σ × w<sub>mkt</sub>
+                    </div>
+                    <p>
+                        Where:
+                    </p>
+                    <ul>
+                        <li>Π = Market-implied expected returns</li>
+                        <li>λ = Risk aversion parameter</li>
+                        <li>Σ = Covariance matrix</li>
+                        <li>w<sub>mkt</sub> = Market capitalization weights</li>
+                    </ul>
+                    <p>
+                        Then, it combines this with investor views:
+                    </p>
+                    <div class="formula-box">
+                        μ<sub>BL</sub> = [(τΣ)<sup>-1</sup> + P<sup>T</sup>Ω<sup>-1</sup>P]<sup>-1</sup> × [(τΣ)<sup>-1</sup>Π + P<sup>T</sup>Ω<sup>-1</sup>Q]
+                    </div>
+                    <p>
+                        Where:
+                    </p>
+                    <ul>
+                        <li>μ<sub>BL</sub> = Black-Litterman expected returns</li>
+                        <li>τ = Scaling factor (typically 0.05)</li>
+                        <li>P = Pick matrix (maps views to assets)</li>
+                        <li>Ω = Uncertainty matrix for views</li>
+                        <li>Q = Vector of view returns</li>
+                    </ul>
+
+                    <h3 class="section-title"><i class="fas fa-comments"></i> Expressing Views</h3>
+                    <p>
+                        Investors can express two types of views:
+                    </p>
+                    <div class="views-grid">
+                        <div class="view-card">
+                            <h4><i class="fas fa-arrow-up"></i> Absolute Views</h4>
+                            <p><strong>Example:</strong> "I expect Apple to return 15% annually"</p>
+                            <p>Expressed as: AAPL = 15%</p>
+                        </div>
+                        <div class="view-card">
+                            <h4><i class="fas fa-exchange-alt"></i> Relative Views</h4>
+                            <p><strong>Example:</strong> "I expect tech stocks to outperform financial stocks by 5%"</p>
+                            <p>Expressed as: Tech - Financial = 5%</p>
+                        </div>
+                    </div>
+
+                    <h3 class="section-title"><i class="fas fa-star"></i> Advantages</h3>
+                    <ul>
+                        <li><strong>Stable Weights:</strong> Produces more diversified, intuitive portfolios</li>
+                        <li><strong>Incorporates Market Wisdom:</strong> Uses information from market prices</li>
+                        <li><strong>Flexible:</strong> Can incorporate any number of views</li>
+                        <li><strong>Uncertainty Handling:</strong> Accounts for confidence in views</li>
+                        <li><strong>Less Extreme:</strong> Avoids corner solutions (100% in one asset)</li>
+                    </ul>
+
+                    <h3 class="section-title"><i class="fas fa-cogs"></i> Practical Example</h3>
+                    <div class="example-box">
+                        <p>
+                            <strong>Scenario:</strong> You believe tech stocks will outperform, but you're not certain.
+                        </p>
+                        <ol>
+                            <li>Start with market equilibrium (tech at market cap weight)</li>
+                            <li>Express view: "Tech will outperform by 3%" with 50% confidence</li>
+                            <li>Black-Litterman combines this view with market equilibrium</li>
+                            <li>Result: Slightly overweight tech, but not extreme</li>
+                        </ol>
+                        <p>
+                            If you were 100% confident, the model would overweight tech more. If you were uncertain, it would stay closer to market weights.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Machine Learning -->
+        <div id="ml" class="tab-content">
+            <div class="concept-card">
+                <div class="concept-header">
+                    <i class="fas fa-robot"></i>
+                    <h2>Machine Learning in Portfolio Optimization</h2>
+                </div>
+                <div class="concept-body">
+                    <p class="concept-intro">
+                        <strong>The Revolution:</strong> While traditional finance assumes markets are efficient and prices follow random walks, machine learning identifies complex, non-linear patterns in financial data to improve return predictions and risk management.
+                    </p>
+
+                    <h3 class="section-title"><i class="fas fa-chart-line"></i> Why Machine Learning?</h3>
+                    <div class="why-ml-grid">
+                        <div class="why-item">
+                            <h4><i class="fas fa-database"></i> Rich Feature Space</h4>
+                            <p>Financial markets generate vast amounts of data: prices, volumes, technical indicators, sentiment, macroeconomic data. ML can process hundreds of features simultaneously.</p>
+                        </div>
+                        <div class="why-item">
+                            <h4><i class="fas fa-brain"></i> Non-Linear Patterns</h4>
+                            <p>Markets exhibit complex relationships that linear models miss. ML can capture interactions between variables and non-linear dependencies.</p>
+                        </div>
+                        <div class="why-item">
+                            <h4><i class="fas fa-sync"></i> Adaptive Learning</h4>
+                            <p>ML models can adapt to changing market regimes, learning from new data as it arrives, unlike static statistical models.</p>
+                        </div>
+                        <div class="why-item">
+                            <h4><i class="fas fa-filter"></i> Noise Reduction</h4>
+                            <p>ML algorithms can distinguish signal from noise better than simple statistical methods, especially in high-dimensional spaces.</p>
+                        </div>
+                    </div>
+
+                    <h3 class="section-title"><i class="fas fa-network-wired"></i> Machine Learning Models</h3>
+                    
+                    <div class="ml-models-detailed">
+                        <div class="model-card-detailed">
+                            <div class="model-header">
+                                <i class="fas fa-sitemap"></i>
+                                <h3>Random Forest</h3>
+                            </div>
+                            <div class="model-body">
+                                <p><strong>How It Works:</strong> An ensemble of decision trees. Each tree makes a prediction, and the final prediction is the average (for regression) or majority vote (for classification).</p>
+                                <div class="model-features">
+                                    <h4>Key Features:</h4>
+                                    <ul>
+                                        <li><strong>Robust to Overfitting:</strong> Averaging many trees reduces variance</li>
+                                        <li><strong>Feature Importance:</strong> Identifies which indicators matter most</li>
+                                        <li><strong>Handles Non-Linearity:</strong> Can capture complex interactions</li>
+                                        <li><strong>No Distribution Assumptions:</strong> Works with any data distribution</li>
+                                    </ul>
+                                </div>
+                                <div class="model-use-case">
+                                    <h4>Best For:</h4>
+                                    <p>Predicting stock returns using technical indicators, volume patterns, and market microstructure features.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="model-card-detailed">
+                            <div class="model-header">
+                                <i class="fas fa-project-diagram"></i>
+                                <h3>Gradient Boosting (XGBoost, LightGBM)</h3>
+                            </div>
+                            <div class="model-body">
+                                <p><strong>How It Works:</strong> Sequentially builds trees, where each new tree corrects the errors of previous trees. Uses gradient descent to minimize prediction error.</p>
+                                <div class="model-features">
+                                    <h4>Key Features:</h4>
+                                    <ul>
+                                        <li><strong>High Accuracy:</strong> Often outperforms Random Forest</li>
+                                        <li><strong>Efficient:</strong> Fast training and prediction</li>
+                                        <li><strong>Regularization:</strong> Built-in mechanisms to prevent overfitting</li>
+                                        <li><strong>Handles Missing Data:</strong> Can work with incomplete datasets</li>
+                                    </ul>
+                                </div>
+                                <div class="model-use-case">
+                                    <h4>Best For:</h4>
+                                    <p>High-frequency predictions, feature-rich datasets, and when computational efficiency matters.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="model-card-detailed">
+                            <div class="model-header">
+                                <i class="fas fa-brain"></i>
+                                <h3>LSTM (Long Short-Term Memory)</h3>
+                            </div>
+                            <div class="model-body">
+                                <p><strong>How It Works:</strong> A type of recurrent neural network designed for time series. Uses "gates" to remember long-term patterns while forgetting irrelevant information.</p>
+                                <div class="model-features">
+                                    <h4>Key Features:</h4>
+                                    <ul>
+                                        <li><strong>Memory:</strong> Can remember patterns from weeks or months ago</li>
+                                        <li><strong>Sequence Learning:</strong> Understands temporal dependencies</li>
+                                        <li><strong>Non-Linear:</strong> Captures complex time-series patterns</li>
+                                        <li><strong>Adaptive:</strong> Learns which historical information is relevant</li>
+                                    </ul>
+                                </div>
+                                <div class="model-use-case">
+                                    <h4>Best For:</h4>
+                                    <p>Predicting returns when historical patterns and trends matter, especially for longer prediction horizons.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="model-card-detailed">
+                            <div class="model-header">
+                                <i class="fas fa-layer-group"></i>
+                                <h3>Ensemble Methods</h3>
+                            </div>
+                            <div class="model-body">
+                                <p><strong>How It Works:</strong> Combines predictions from multiple models (e.g., Random Forest + XGBoost + LSTM) using weighted averaging or stacking.</p>
+                                <div class="model-features">
+                                    <h4>Key Features:</h4>
+                                    <ul>
+                                        <li><strong>Diversity:</strong> Different models capture different patterns</li>
+                                        <li><strong>Robustness:</strong> Less sensitive to model-specific failures</li>
+                                        <li><strong>Better Performance:</strong> Often outperforms individual models</li>
+                                        <li><strong>Risk Reduction:</strong> Reduces model-specific risk</li>
+                                    </ul>
+                                </div>
+                                <div class="model-use-case">
+                                    <h4>Best For:</h4>
+                                    <p>Production systems where reliability and consistent performance are critical.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="section-title"><i class="fas fa-wrench"></i> Feature Engineering</h3>
+                    <p>
+                        The quality of ML predictions depends heavily on feature engineering. Common features include:
+                    </p>
+                    <div class="features-grid-detailed">
+                        <div class="feature-category">
+                            <h4><i class="fas fa-chart-bar"></i> Technical Indicators</h4>
+                            <ul>
+                                <li>Moving Averages (SMA, EMA)</li>
+                                <li>RSI (Relative Strength Index)</li>
+                                <li>MACD (Moving Average Convergence Divergence)</li>
+                                <li>Bollinger Bands</li>
+                                <li>Momentum indicators</li>
+                            </ul>
+                        </div>
+                        <div class="feature-category">
+                            <h4><i class="fas fa-chart-area"></i> Return Features</h4>
+                            <ul>
+                                <li>1-day, 5-day, 20-day returns</li>
+                                <li>Rolling volatility</li>
+                                <li>Return distributions</li>
+                                <li>Skewness and kurtosis</li>
+                            </ul>
+                        </div>
+                        <div class="feature-category">
+                            <h4><i class="fas fa-volume-up"></i> Volume Features</h4>
+                            <ul>
+                                <li>Volume ratios</li>
+                                <li>On-Balance Volume (OBV)</li>
+                                <li>Volume-price trends</li>
+                                <li>Abnormal volume detection</li>
+                            </ul>
+                        </div>
+                        <div class="feature-category">
+                            <h4><i class="fas fa-project-diagram"></i> Cross-Asset Features</h4>
+                            <ul>
+                                <li>Correlations with market</li>
+                                <li>Sector relative performance</li>
+                                <li>Factor exposures</li>
+                                <li>Pair relationships</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h3 class="section-title"><i class="fas fa-exclamation-triangle"></i> Challenges & Pitfalls</h3>
+                    <div class="warning-box">
+                        <h4>Common Issues:</h4>
+                        <ul>
+                            <li><strong>Overfitting:</strong> Models may memorize historical patterns that don't generalize. Use cross-validation and regularization.</li>
+                            <li><strong>Data Snooping:</strong> Testing too many models on the same data leads to false discoveries. Use out-of-sample testing.</li>
+                            <li><strong>Regime Changes:</strong> Models trained on one market regime may fail in another. Monitor performance and retrain regularly.</li>
+                            <li><strong>Transaction Costs:</strong> High-frequency trading signals may be unprofitable after costs. Factor in realistic costs.</li>
+                            <li><strong>Survivorship Bias:</strong> Using only currently traded stocks ignores delisted companies. Use comprehensive datasets.</li>
+                            <li><strong>Look-Ahead Bias:</strong> Using future information in predictions. Ensure strict temporal ordering.</li>
+                        </ul>
+                    </div>
+
+                    <h3 class="section-title"><i class="fas fa-check-circle"></i> Best Practices</h3>
+                    <ol class="best-practices-list">
+                        <li><strong>Walk-Forward Analysis:</strong> Train on historical data, test on future data, then move forward in time</li>
+                        <li><strong>Cross-Validation:</strong> Use time-series cross-validation, not random splits</li>
+                        <li><strong>Feature Selection:</strong> Remove redundant or noisy features to improve generalization</li>
+                        <li><strong>Regularization:</strong> Use L1/L2 regularization to prevent overfitting</li>
+                        <li><strong>Ensemble Methods:</strong> Combine multiple models for robustness</li>
+                        <li><strong>Realistic Backtesting:</strong> Include transaction costs, slippage, and market impact</li>
+                        <li><strong>Monitoring:</strong> Continuously monitor model performance and retrain when needed</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Risk Metrics -->
+        <div id="metrics" class="tab-content">
+            <div class="concept-card">
+                <div class="concept-header">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <h2>Risk Metrics & Performance Indicators</h2>
+                </div>
+                <div class="concept-body">
+                    <p class="concept-intro">
+                        <strong>Understanding Risk:</strong> Measuring and managing risk is as important as maximizing returns. These metrics help you understand the risk-return tradeoff and make informed investment decisions.
+                    </p>
+
+                    <h3 class="section-title"><i class="fas fa-trophy"></i> Return Metrics</h3>
+                    <div class="metrics-grid-detailed">
+                        <div class="metric-card-detailed">
+                            <h4><i class="fas fa-percentage"></i> Total Return</h4>
+                            <div class="formula-box small">
+                                Total Return = (Ending Value - Beginning Value) / Beginning Value
+                            </div>
+                            <p>The overall percentage gain or loss over the investment period. Simple but doesn't account for time or risk.</p>
+                        </div>
+                        <div class="metric-card-detailed">
+                            <h4><i class="fas fa-calendar-alt"></i> Annualized Return</h4>
+                            <div class="formula-box small">
+                                Annual Return = (1 + Total Return)<sup>1/n</sup> - 1
+                            </div>
+                            <p>Converts returns to an annual basis for comparison across different time periods. Essential for comparing strategies.</p>
+                        </div>
+                        <div class="metric-card-detailed">
+                            <h4><i class="fas fa-chart-line"></i> Compound Annual Growth Rate (CAGR)</h4>
+                            <div class="formula-box small">
+                                CAGR = (Ending Value / Beginning Value)<sup>1/n</sup> - 1
+                            </div>
+                            <p>The mean annual growth rate assuming reinvestment of returns. Accounts for compounding effects.</p>
+                        </div>
+                    </div>
+
+                    <h3 class="section-title"><i class="fas fa-shield-alt"></i> Risk-Adjusted Return Metrics</h3>
+                    <div class="metrics-grid-detailed">
+                        <div class="metric-card-detailed">
+                            <h4><i class="fas fa-star"></i> Sharpe Ratio</h4>
+                            <div class="formula-box">
+                                Sharpe = (R<sub>p</sub> - R<sub>f</sub>) / σ<sub>p</sub>
+                            </div>
+                            <p><strong>Interpretation:</strong> Measures excess return per unit of risk. Higher is better.</p>
+                            <ul>
+                                <li>&lt; 1: Poor risk-adjusted return</li>
+                                <li>1-2: Good</li>
+                                <li>2-3: Very good</li>
+                                <li>&gt; 3: Excellent</li>
+                            </ul>
+                            <p><strong>Limitation:</strong> Assumes returns are normally distributed and penalizes upside volatility equally to downside.</p>
+                        </div>
+                        <div class="metric-card-detailed">
+                            <h4><i class="fas fa-arrow-down"></i> Sortino Ratio</h4>
+                            <div class="formula-box">
+                                Sortino = (R<sub>p</sub> - R<sub>f</sub>) / σ<sub>down</sub>
+                            </div>
+                            <p><strong>Interpretation:</strong> Like Sharpe, but only penalizes downside volatility. Better for strategies with asymmetric returns.</p>
+                            <p><strong>Advantage:</strong> Distinguishes between "good" volatility (upside) and "bad" volatility (downside).</p>
+                        </div>
+                        <div class="metric-card-detailed">
+                            <h4><i class="fas fa-chart-bar"></i> Calmar Ratio</h4>
+                            <div class="formula-box">
+                                Calmar = Annual Return / Max Drawdown
+                            </div>
+                            <p><strong>Interpretation:</strong> Measures return relative to worst-case loss. Higher is better.</p>
+                            <p><strong>Use Case:</strong> Particularly useful for evaluating strategies where capital preservation is critical.</p>
+                        </div>
+                        <div class="metric-card-detailed">
+                            <h4><i class="fas fa-balance-scale"></i> Information Ratio</h4>
+                            <div class="formula-box">
+                                IR = (R<sub>p</sub> - R<sub>b</sub>) / Tracking Error
+                            </div>
+                            <p><strong>Interpretation:</strong> Measures active return per unit of tracking error relative to a benchmark.</p>
+                            <p><strong>Use Case:</strong> Essential for evaluating active management strategies.</p>
+                        </div>
+                    </div>
+
+                    <h3 class="section-title"><i class="fas fa-exclamation-triangle"></i> Risk Metrics</h3>
+                    <div class="metrics-grid-detailed">
+                        <div class="metric-card-detailed">
+                            <h4><i class="fas fa-chart-area"></i> Volatility (Standard Deviation)</h4>
+                            <div class="formula-box small">
+                                σ = √(Σ(R<sub>i</sub> - R̄)<sup>2</sup> / (n-1))
+                            </div>
+                            <p><strong>Interpretation:</strong> Measures the dispersion of returns. Higher volatility = more uncertainty.</p>
+                            <p><strong>Annualization:</strong> Daily volatility × √252, Monthly × √12</p>
+                        </div>
+                        <div class="metric-card-detailed">
+                            <h4><i class="fas fa-water"></i> Maximum Drawdown</h4>
+                            <p><strong>Definition:</strong> The largest peak-to-trough decline during a specific period.</p>
+                            <div class="formula-box small">
+                                MDD = (Peak - Trough) / Peak
+                            </div>
+                            <p><strong>Interpretation:</strong> The worst-case loss an investor would have experienced. Critical for risk management.</p>
+                            <p><strong>Example:</strong> If a portfolio goes from $100 to $150, then drops to $120, the drawdown is (150-120)/150 = 20%.</p>
+                        </div>
+                        <div class="metric-card-detailed">
+                            <h4><i class="fas fa-shield-alt"></i> Value at Risk (VaR)</h4>
+                            <div class="formula-box small">
+                                VaR<sub>α</sub> = -R such that P(R ≤ -VaR) = α
+                            </div>
+                            <p><strong>Interpretation:</strong> The maximum loss expected at a given confidence level (e.g., 95% VaR = worst 5% of outcomes).</p>
+                            <p><strong>Example:</strong> 95% VaR of $10,000 means there's a 5% chance of losing more than $10,000.</p>
+                        </div>
+                        <div class="metric-card-detailed">
+                            <h4><i class="fas fa-exclamation-circle"></i> Conditional VaR (CVaR)</h4>
+                            <p><strong>Definition:</strong> Also called Expected Shortfall. The average loss given that VaR is exceeded.</p>
+                            <p><strong>Interpretation:</strong> More conservative than VaR. If 95% VaR is $10,000, CVaR might be $15,000 (average loss in worst 5% of cases).</p>
+                            <p><strong>Advantage:</strong> Accounts for tail risk better than VaR alone.</p>
+                        </div>
+                        <div class="metric-card-detailed">
+                            <h4><i class="fas fa-percent"></i> Beta</h4>
+                            <div class="formula-box small">
+                                β = Cov(R<sub>p</sub>, R<sub>m</sub>) / Var(R<sub>m</sub>)
+                            </div>
+                            <p><strong>Interpretation:</strong> Measures sensitivity to market movements.</p>
+                            <ul>
+                                <li>β = 1: Moves with market</li>
+                                <li>β &gt; 1: More volatile than market</li>
+                                <li>β &lt; 1: Less volatile than market</li>
+                                <li>β &lt; 0: Moves opposite to market (rare)</li>
+                            </ul>
+                        </div>
+                        <div class="metric-card-detailed">
+                            <h4><i class="fas fa-project-diagram"></i> Correlation</h4>
+                            <div class="formula-box small">
+                                ρ = Cov(X,Y) / (σ<sub>X</sub> × σ<sub>Y</sub>)
+                            </div>
+                            <p><strong>Range:</strong> -1 to +1</p>
+                            <ul>
+                                <li>+1: Perfect positive correlation</li>
+                                <li>0: No correlation</li>
+                                <li>-1: Perfect negative correlation</li>
+                            </ul>
+                            <p><strong>Use:</strong> Essential for diversification. Lower correlation = better diversification.</p>
+                        </div>
+                    </div>
+
+                    <h3 class="section-title"><i class="fas fa-chart-pie"></i> Additional Performance Metrics</h3>
+                    <div class="metrics-grid-detailed">
+                        <div class="metric-card-detailed">
+                            <h4><i class="fas fa-check-circle"></i> Win Rate</h4>
+                            <div class="formula-box small">
+                                Win Rate = Winning Trades / Total Trades
+                            </div>
+                            <p>The percentage of profitable trades. Important but not sufficient - a 60% win rate with small wins and large losses is worse than 40% with large wins and small losses.</p>
+                        </div>
+                        <div class="metric-card-detailed">
+                            <h4><i class="fas fa-balance-scale"></i> Profit Factor</h4>
+                            <div class="formula-box small">
+                                Profit Factor = Gross Profit / Gross Loss
+                            </div>
+                            <p><strong>Interpretation:</strong> Ratio of total profits to total losses. &gt; 1 is profitable.</p>
+                            <ul>
+                                <li>&lt; 1: Losing strategy</li>
+                                <li>1-1.5: Marginal</li>
+                                <li>1.5-2: Good</li>
+                                <li>&gt; 2: Excellent</li>
+                            </ul>
+                        </div>
+                        <div class="metric-card-detailed">
+                            <h4><i class="fas fa-exchange-alt"></i> Turnover</h4>
+                            <p><strong>Definition:</strong> The rate at which portfolio holdings change.</p>
+                            <p><strong>Impact:</strong> High turnover increases transaction costs and taxes. Lower turnover is generally better for long-term investors.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Backtesting -->
+        <div id="backtesting" class="tab-content">
+            <div class="concept-card">
+                <div class="concept-header">
+                    <i class="fas fa-history"></i>
+                    <h2>Backtesting: Validating Your Strategy</h2>
+                </div>
+                <div class="concept-body">
+                    <p class="concept-intro">
+                        <strong>The Purpose:</strong> Backtesting simulates how a trading strategy would have performed using historical data. It's essential for validating strategies before risking real capital, but must be done correctly to avoid false confidence.
+                    </p>
+
+                    <h3 class="section-title"><i class="fas fa-play-circle"></i> The Backtesting Process</h3>
+                    <div class="process-steps">
+                        <div class="step-card">
+                            <div class="step-number">1</div>
+                            <h4>Define Strategy</h4>
+                            <p>Clearly specify entry/exit rules, position sizing, rebalancing frequency, and any constraints.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">2</div>
+                            <h4>Prepare Historical Data</h4>
+                            <p>Gather clean, adjusted historical data (accounting for splits, dividends, delistings).</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">3</div>
+                            <h4>Simulate Trading</h4>
+                            <p>Walk through history day-by-day, applying your strategy rules and tracking positions.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">4</div>
+                            <h4>Calculate Performance</h4>
+                            <p>Compute returns, risk metrics, drawdowns, and other performance indicators.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">5</div>
+                            <h4>Analyze Results</h4>
+                            <p>Evaluate whether the strategy meets your objectives and identify potential improvements.</p>
+                        </div>
+                    </div>
+
+                    <h3 class="section-title"><i class="fas fa-exclamation-triangle"></i> Common Pitfalls</h3>
+                    <div class="pitfalls-grid">
+                        <div class="pitfall-card">
+                            <h4><i class="fas fa-eye"></i> Look-Ahead Bias</h4>
+                            <p><strong>Problem:</strong> Using information that wasn't available at the time of the decision.</p>
+                            <p><strong>Example:</strong> Using end-of-day prices to make intraday trades.</p>
+                            <p><strong>Solution:</strong> Strictly enforce temporal ordering. Only use data available up to the current point in time.</p>
+                        </div>
+                        <div class="pitfall-card">
+                            <h4><i class="fas fa-search"></i> Data Snooping</h4>
+                            <p><strong>Problem:</strong> Testing many strategies and only reporting the best ones.</p>
+                            <p><strong>Example:</strong> Testing 100 parameter combinations and claiming the best one works.</p>
+                            <p><strong>Solution:</strong> Use out-of-sample testing. Set aside a portion of data that's never used for optimization.</p>
+                        </div>
+                        <div class="pitfall-card">
+                            <h4><i class="fas fa-ghost"></i> Survivorship Bias</h4>
+                            <p><strong>Problem:</strong> Only including stocks that still exist, ignoring delisted companies.</p>
+                            <p><strong>Example:</strong> Backtesting only on S&P 500 current constituents.</p>
+                            <p><strong>Solution:</strong> Use point-in-time data that includes all stocks that existed at each point in history.</p>
+                        </div>
+                        <div class="pitfall-card">
+                            <h4><i class="fas fa-dollar-sign"></i> Ignoring Transaction Costs</h4>
+                            <p><strong>Problem:</strong> Assuming trades can be executed at closing prices with no costs.</p>
+                            <p><strong>Reality:</strong> Real trading involves commissions, bid-ask spreads, slippage, and market impact.</p>
+                            <p><strong>Solution:</strong> Include realistic transaction costs (0.1-0.5% per trade is typical for retail).</p>
+                        </div>
+                        <div class="pitfall-card">
+                            <h4><i class="fas fa-magic"></i> Overfitting</h4>
+                            <p><strong>Problem:</strong> Creating a strategy that works perfectly on historical data but fails on new data.</p>
+                            <p><strong>Example:</strong> Optimizing parameters to maximize Sharpe ratio on training data.</p>
+                            <p><strong>Solution:</strong> Use walk-forward analysis, cross-validation, and keep models simple.</p>
+                        </div>
+                        <div class="pitfall-card">
+                            <h4><i class="fas fa-chart-line"></i> Regime Changes</h4>
+                            <p><strong>Problem:</strong> Markets change over time. A strategy that worked in the 1990s may not work today.</p>
+                            <p><strong>Example:</strong> Mean-reversion strategies failing in trending markets.</p>
+                            <p><strong>Solution:</strong> Test across multiple market regimes and monitor for regime changes.</p>
+                        </div>
+                    </div>
+
+                    <h3 class="section-title"><i class="fas fa-check-circle"></i> Best Practices</h3>
+                    <div class="best-practices-detailed">
+                        <div class="practice-item">
+                            <h4><i class="fas fa-calendar-alt"></i> Walk-Forward Analysis</h4>
+                            <p>Instead of testing on all historical data at once:</p>
+                            <ol>
+                                <li>Train on first N years</li>
+                                <li>Test on next M months</li>
+                                <li>Move forward and repeat</li>
+                            </ol>
+                            <p>This simulates how you would actually use the strategy in real-time.</p>
+                        </div>
+                        <div class="practice-item">
+                            <h4><i class="fas fa-divide"></i> Train/Test Split</h4>
+                            <p>Always reserve a portion of data (20-30%) for final testing. Never optimize on this data. This is your "unseen future" test.</p>
+                        </div>
+                        <div class="practice-item">
+                            <h4><i class="fas fa-dollar-sign"></i> Realistic Costs</h4>
+                            <p>Include:</p>
+                            <ul>
+                                <li>Commission fees (e.g., $0.005 per share)</li>
+                                <li>Bid-ask spread (0.1-0.5% for liquid stocks)</li>
+                                <li>Slippage (0.1-0.3% for market orders)</li>
+                                <li>Market impact (for large orders)</li>
+                            </ul>
+                        </div>
+                        <div class="practice-item">
+                            <h4><i class="fas fa-chart-bar"></i> Multiple Metrics</h4>
+                            <p>Don't optimize for a single metric. Evaluate:</p>
+                            <ul>
+                                <li>Total return and annualized return</li>
+                                <li>Sharpe and Sortino ratios</li>
+                                <li>Maximum drawdown</li>
+                                <li>Win rate and profit factor</li>
+                                <li>Consistency across different periods</li>
+                            </ul>
+                        </div>
+                        <div class="practice-item">
+                            <h4><i class="fas fa-clock"></i> Rebalancing Frequency</h4>
+                            <p>Consider the tradeoff:</p>
+                            <ul>
+                                <li><strong>More frequent:</strong> Better tracking of optimal weights, but higher costs</li>
+                                <li><strong>Less frequent:</strong> Lower costs, but weights drift from optimal</li>
+                            </ul>
+                            <p>Monthly rebalancing is often a good balance.</p>
+                        </div>
+                    </div>
+
+                    <h3 class="section-title"><i class="fas fa-chart-area"></i> Interpreting Results</h3>
+                    <div class="interpretation-box">
+                        <h4>What to Look For:</h4>
+                        <ul>
+                            <li><strong>Consistent Performance:</strong> Good returns across different time periods, not just one lucky period</li>
+                            <li><strong>Reasonable Drawdowns:</strong> Maximum drawdown should be acceptable for your risk tolerance</li>
+                            <li><strong>Positive Sharpe Ratio:</strong> At least &gt; 1, preferably &gt; 1.5</li>
+                            <li><strong>Stable Weights:</strong> Portfolio weights shouldn't change dramatically with small input changes</li>
+                            <li><strong>Low Turnover:</strong> Unless you're a high-frequency trader, lower turnover is better</li>
+                            <li><strong>Out-of-Sample Validation:</strong> Strategy should work on data it hasn't seen</li>
+                        </ul>
+                        <div class="warning-box" style="margin-top: 20px;">
+                            <p><strong>Remember:</strong> Past performance doesn't guarantee future results. Backtesting validates that a strategy <em>could have</em> worked, not that it <em>will</em> work. Always start with small positions and scale up gradually.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Glossary -->
+        <div id="glossary" class="tab-content">
+            <div class="glossary-grid-expanded">
+                <div class="term-card">
+                    <h3>Alpha (α)</h3>
+                    <p>The excess return of an investment relative to the return of a benchmark index. It measures the "value added" by active management. Positive alpha means outperformance.</p>
+                    <div class="formula-box small">α = R<sub>p</sub> - R<sub>b</sub></div>
+                </div>
+                <div class="term-card">
+                    <h3>Beta (β)</h3>
+                    <p>A measure of systematic risk - how much a stock moves compared to the market. Beta of 1 means it moves with the market; &gt;1 is more volatile; &lt;1 is less volatile.</p>
+                    <div class="formula-box small">β = Cov(R<sub>p</sub>, R<sub>m</sub>) / Var(R<sub>m</sub>)</div>
+                </div>
+                <div class="term-card">
+                    <h3>Sharpe Ratio</h3>
+                    <p>The gold standard for measuring risk-adjusted return. It asks: "Is the extra return worth the extra risk?" Higher is better. Generally, &gt;1 is good, &gt;2 is excellent.</p>
+                    <div class="formula-box small">Sharpe = (R<sub>p</sub> - R<sub>f</sub>) / σ<sub>p</sub></div>
+                </div>
+                <div class="term-card">
+                    <h3>Sortino Ratio</h3>
+                    <p>Like Sharpe ratio, but only penalizes downside volatility. Better for strategies with asymmetric returns. Distinguishes "good" volatility from "bad" volatility.</p>
+                    <div class="formula-box small">Sortino = (R<sub>p</sub> - R<sub>f</sub>) / σ<sub>down</sub></div>
+                </div>
+                <div class="term-card">
+                    <h3>Drawdown</h3>
+                    <p>The drop from a peak to a trough in portfolio value. Maximum drawdown is the worst loss you would have suffered. Critical for understanding worst-case scenarios.</p>
+                </div>
+                <div class="term-card">
+                    <h3>Maximum Drawdown (MDD)</h3>
+                    <p>The largest peak-to-trough decline during a specific period. Expressed as a percentage. A 30% drawdown means the portfolio dropped 30% from its highest point.</p>
+                </div>
+                <div class="term-card">
+                    <h3>Correlation</h3>
+                    <p>How two assets move together. Range: -1 to +1. +1 means perfect sync; -1 means opposite directions; 0 means no relationship. Lower correlation = better diversification.</p>
+                    <div class="formula-box small">ρ = Cov(X,Y) / (σ<sub>X</sub> × σ<sub>Y</sub>)</div>
+                </div>
+                <div class="term-card">
+                    <h3>Volatility</h3>
+                    <p>A statistical measure of the dispersion of returns, typically measured as standard deviation. In simple terms, it's how "bumpy" the ride is. Higher volatility = more uncertainty.</p>
+                    <div class="formula-box small">σ = √(Σ(R<sub>i</sub> - R̄)<sup>2</sup> / (n-1))</div>
+                </div>
+                <div class="term-card">
+                    <h3>Value at Risk (VaR)</h3>
+                    <p>The maximum loss expected at a given confidence level over a specific time period. 95% VaR means there's a 5% chance of losing more than this amount.</p>
+                </div>
+                <div class="term-card">
+                    <h3>Conditional VaR (CVaR)</h3>
+                    <p>Also called Expected Shortfall. The average loss given that VaR is exceeded. More conservative than VaR as it accounts for tail risk beyond the VaR threshold.</p>
+                </div>
+                <div class="term-card">
+                    <h3>Efficient Frontier</h3>
+                    <p>A curve on a risk-return graph representing the set of optimal portfolios. Portfolios on this line offer maximum return for a given risk level or minimum risk for a given return.</p>
+                </div>
+                <div class="term-card">
+                    <h3>Covariance Matrix</h3>
+                    <p>A matrix showing how each pair of assets moves together. Diagonal elements are variances; off-diagonal elements are covariances. Essential for portfolio optimization.</p>
+                </div>
+                <div class="term-card">
+                    <h3>Rebalancing</h3>
+                    <p>The process of realigning portfolio weights back to target allocations. Necessary because asset prices change, causing weights to drift. Can be time-based or threshold-based.</p>
+                </div>
+                <div class="term-card">
+                    <h3>Transaction Costs</h3>
+                    <p>The total cost of executing a trade, including commissions, bid-ask spreads, slippage, and market impact. Can significantly impact strategy performance, especially for high-turnover strategies.</p>
+                </div>
+                <div class="term-card">
+                    <h3>Slippage</h3>
+                    <p>The difference between expected execution price and actual execution price. Caused by market movement between order placement and execution. More significant for large orders.</p>
+                </div>
+                <div class="term-card">
+                    <h3>Market Impact</h3>
+                    <p>The effect of a large trade on the market price. Large buy orders push prices up; large sell orders push prices down. Important for institutional investors.</p>
+                </div>
+                <div class="term-card">
+                    <h3>Calmar Ratio</h3>
+                    <p>Measures return relative to maximum drawdown. Higher is better. Useful for evaluating strategies where capital preservation is critical.</p>
+                    <div class="formula-box small">Calmar = Annual Return / Max Drawdown</div>
+                </div>
+                <div class="term-card">
+                    <h3>Information Ratio</h3>
+                    <p>Measures active return per unit of tracking error relative to a benchmark. Essential for evaluating active management strategies.</p>
+                    <div class="formula-box small">IR = (R<sub>p</sub> - R<sub>b</sub>) / Tracking Error</div>
+                </div>
+                <div class="term-card">
+                    <h3>Tracking Error</h3>
+                    <p>The standard deviation of the difference between portfolio returns and benchmark returns. Measures how closely a portfolio follows its benchmark.</p>
+                </div>
+                <div class="term-card">
+                    <h3>Win Rate</h3>
+                    <p>The percentage of profitable trades. Important but not sufficient - a high win rate with small wins and large losses can still be unprofitable.</p>
+                </div>
+                <div class="term-card">
+                    <h3>Profit Factor</h3>
+                    <p>The ratio of total gross profit to total gross loss. A profit factor &gt; 1 indicates a profitable strategy. &gt; 2 is considered excellent.</p>
+                </div>
+                <div class="term-card">
+                    <h3>Turnover</h3>
+                    <p>The rate at which portfolio holdings change, typically measured as the percentage of portfolio value traded over a period. Higher turnover increases costs.</p>
+                </div>
+                <div class="term-card">
+                    <h3>Long-Only Constraint</h3>
+                    <p>A constraint that prevents short selling - all portfolio weights must be non-negative. Common for retail investors and many institutional strategies.</p>
+                </div>
+                <div class="term-card">
+                    <h3>Market Neutral</h3>
+                    <p>A strategy designed to have zero beta - returns are independent of market movements. Achieved through long-short positions that cancel out market exposure.</p>
+                </div>
+                <div class="term-card">
+                    <h3>Risk-Free Rate</h3>
+                    <p>The theoretical return of an investment with zero risk, typically represented by government bonds (e.g., 10-year Treasury). Used as a benchmark in risk-adjusted return calculations.</p>
+                </div>
+                <div class="term-card">
+                    <h3>Skewness</h3>
+                    <p>A measure of the asymmetry of return distribution. Negative skewness means more extreme negative returns; positive means more extreme positive returns.</p>
+                </div>
+                <div class="term-card">
+                    <h3>Kurtosis</h3>
+                    <p>A measure of the "tailedness" of return distribution. High kurtosis (fat tails) means more extreme events than a normal distribution would predict.</p>
+                </div>
+                <div class="term-card">
+                    <h3>Monte Carlo Simulation</h3>
+                    <p>A computational technique that uses random sampling to model probability distributions. Used in finance to simulate thousands of possible future scenarios.</p>
+                </div>
+                <div class="term-card">
+                    <h3>Black-Scholes Model</h3>
+                    <p>A mathematical model for pricing European options. While not directly used in portfolio optimization, it's foundational to understanding derivatives and risk management.</p>
+                </div>
+                <div class="term-card">
+                    <h3>Capital Asset Pricing Model (CAPM)</h3>
+                    <p>A model that describes the relationship between systematic risk and expected return. Used to determine appropriate expected returns: E(R) = R<sub>f</sub> + β(R<sub>m</sub> - R<sub>f</sub>).</p>
+                </div>
+                <div class="term-card">
+                    <h3>Factor Model</h3>
+                    <p>A model that explains asset returns using common factors (e.g., market, size, value, momentum). Helps understand sources of return and risk.</p>
+                </div>
+                <div class="term-card">
+                    <h3>Mean Reversion</h3>
+                    <p>The tendency of prices to return to their historical average. Strategies based on mean reversion assume that extreme moves will reverse.</p>
+                </div>
+                <div class="term-card">
+                    <h3>Momentum</h3>
+                    <p>The tendency of assets that have performed well (poorly) to continue performing well (poorly). Momentum strategies buy winners and sell losers.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function showTab(tabId) {
+    // Hide all tabs
+    document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+    });
+    document.querySelectorAll('.learn-tab').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    // Show selected tab
+    document.getElementById(tabId).classList.add('active');
+    event.currentTarget.classList.add('active');
+    
+    // Scroll to top of content
+    document.querySelector('.learn-content').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+{% endblock %}
